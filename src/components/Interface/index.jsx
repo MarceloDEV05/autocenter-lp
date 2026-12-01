@@ -1,51 +1,40 @@
-
-import img from '../../assets/background.avif'
-
-
-import carImg from "../../assets/car-interface.png"
-import { FaWhatsapp } from 'react-icons/fa6'
-import { motion } from 'framer-motion'
+import carImg from "../../assets/carimage.png";
 
 export const Interface = () => {
-    return(
-        <>
-        <motion.div
-         initial={{ opacity: 0, x: -50 }}
-         whileInView={{ opacity: 1, x: 0 }}
-         transition={{ duration: 0.7, ease: "easeOut" }}
-         viewport={{ once: false }}
+  return (
+    <section>
+      <div
+        style={{ backgroundImage: `url(${carImg})` }}
+        className="flex w-full min-h-screen bg-cover bg-center"
+      >
+        <div className="absolute inset-0 bg-black/80 text-white items-center flex flex-col  justify-center">
+          <div className="flex flex-col text-center">
+            <h1 
+             className="text-4xl font-bold">
+              Confiança, Compromisso e Qualidade
+            </h1>
+
+            <p  
+             className="text-2xl">Para seu carro, você só encontra aqui!
+            </p>
+
+            <div className="flex items-center justify-center gap-5 pt-5">
+            <button className="p-2 bg-blue-600 rounded-md animate-pulse">Fazer um Orçamento</button>
+            
+          </div>
+          </div>
+
+          <div
+            className="pointer-events-none absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-sm uppercase tracking-[0.3em] text-white/80 animate-bounce"
+          >
+            <span>Explorar ↓</span>
+          </div>
+
+          
+        </div>
         
-        className='flex justify-center bg-cover bg-center h-screen object-cover w-full' style={{backgroundImage: `url(${img})`}} id='home'>
-           
-           
-          <article className='flex items-center justify-around w-full max-w-7xl'>
-
-                 <section className='hidden lg:block md:block w-full  '>
-                    <img src={carImg} alt=""/>
-                </section>
-
-                <div className=''>
-
-                <h1 className='text-white lg:text-3xl text-[24px] flex gap-1 px-4'>Erivelton <br/>
-                <strong className='text-yellow-400 lg:text-3xl text-[24px]'>AutoCenter</strong>
-                </h1>
-                <p className="text-white font-medium text-[17px] lg:w-full lg:max-w-200 w-full max-w-90 px-4">Seu carro merece cuidado de verdade. Aqui na Erivelton Auto Center, fazemos alinhamento, balanceamento, troca de óleo, revisão completa e muito mais, sempre com atenção aos detalhes e preço justo.<br/>
-
-                <strong className='font-bold'>👉 Agende seu serviço e dirija tranquilo!</strong>
-                </p>
-                
-
-                <button className='flex bg-yellow-400  animate-pulse transition-all duration-300 ease-in-out hover:scale-110 mt-10 mb-5 p-2 rounded-md items-center  m-auto'>
-                    <a className='w-full gap-3 flex' href='https://wa.me/55016992611903'>
-                    Agendar Serviço <FaWhatsapp size={23}/>
-                    </a>
-                </button>
-                </div>
-
-               
-                
-            </article>
-        </motion.div>
-        </>
-    )
-}
+      </div>
+     
+    </section>
+  );
+};
