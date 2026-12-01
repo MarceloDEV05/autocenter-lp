@@ -15,7 +15,7 @@ export const Services = () => {
             <h1 className="text-4xl font-medium text-white text-center">Nossos  
                 <span className="text-yellow-400"> Serviços</span>
                 </h1>
-
+a
                 <main className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 h-full px-8 gap-5 mt-20 max-w-3xl md:max-w-5xl lg:max-w-7xl justify-center pb-20">
                     {servicos.map((servico) => (
                         <section key={servico.id} className=' p-6 border-white rounded-md shadow-sm shadow-yellow-400 hover:scale-105 duration-300'>
