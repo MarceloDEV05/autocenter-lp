@@ -6,6 +6,17 @@ import { createWhatsAppUrl } from "../../config/contact"
 export const Services = () => {
     const reduceMotion = useReducedMotion();
     const message = 'Olá, gostaria de fazer um orçamento de ';
+
+    const handleBudgetClick = (event, serviceName) => {
+        event.preventDefault();
+
+        const url = createWhatsAppUrl(`${message}${serviceName}.`);
+
+        if (url) {
+            window.location.assign(url);
+        }
+    };
+
     return(
         <motion.section
          initial={reduceMotion ? false : { opacity: 0, x: -50 }}
@@ -43,7 +54,11 @@ export const Services = () => {
                             <p className="mt-2 min-h-12 text-sm leading-6 text-white/55">{servico.description}</p>
 
                         <aside className="mt-5 flex items-center justify-center">
-                            <a className="flex w-full items-center justify-center gap-2 rounded-lg border border-blue-600/50 bg-blue-600/10 py-2.5 text-sm font-semibold text-blue-300 transition-all duration-300 hover:bg-blue-600 hover:text-white sm:text-base" href={createWhatsAppUrl(`${message}${servico.serviceName}.`) || "#contacts"} target="_blank" rel="noreferrer">
+                            <a
+                            className="flex w-full items-center justify-center gap-2 rounded-lg border border-blue-600/50 bg-blue-600/10 py-2.5 text-sm font-semibold text-blue-300 transition-all duration-300 hover:bg-blue-600 hover:text-white sm:text-base"
+                            href={createWhatsAppUrl(`${message}${servico.serviceName}.`) || undefined}
+                            onClick={(event) => handleBudgetClick(event, servico.serviceName)}
+                            >
                             Fazer orçamento <FaWhatsapp size={20}/> 
                             </a>
                         </aside>
