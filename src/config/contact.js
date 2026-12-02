@@ -18,7 +18,21 @@ export const whatsappNumber = /^\d{8,15}$/.test(rawWhatsAppNumber)
   ? rawWhatsAppNumber
   : "";
 
-export const whatsappUrl = getSafeUrl(import.meta.env.VITE_WHATSAPP_URL, ["wa.me"]);
+export const whatsappUrl =
+  getSafeUrl(import.meta.env.VITE_WHATSAPP_URL, ["wa.me", "api.whatsapp.com"]) ||
+  (whatsappNumber ? `https://wa.me/${whatsappNumber}` : "");
+
+export const createWhatsAppUrl = (message = "") => {
+  if (!whatsappUrl) return "";
+
+  const url = new URL(whatsappUrl);
+
+  if (message) {
+    url.searchParams.set("text", message);
+  }
+
+  return url.toString();
+};
 
 export const instagramUrl = getSafeUrl(import.meta.env.VITE_INSTAGRAM_URL, [
   "instagram.com",

@@ -1,7 +1,7 @@
 import { useRef } from "react"
 import { toast } from "react-toastify"
 import { motion, useReducedMotion } from "framer-motion"
-import { whatsappUrl } from "../../config/contact"
+import { createWhatsAppUrl } from "../../config/contact"
 
 export const Form = () => {
     const reduceMotion = useReducedMotion();
@@ -20,21 +20,20 @@ export const Form = () => {
         return;
     }
 
-    if(!whatsappUrl){
-        toast.error('Configuração de contato indisponível no momento.')
-        return;
-    }
-
     const whatsappMessage = [
       'Olá, gostaria de solicitar um orçamento.',
       `Nome: ${nome}`,
       `WhatsApp: ${whatsapp}`,
       `Mensagem: ${message}`,
     ].join('\n')
-    const separator = whatsappUrl.includes('?') ? '&' : '?'
-    const redirectUrl = `${whatsappUrl}${separator}text=${encodeURIComponent(whatsappMessage)}`
+    const redirectUrl = createWhatsAppUrl(whatsappMessage)
 
-    window.open(redirectUrl, '_blank', 'noopener,noreferrer')
+    if(!redirectUrl){
+        toast.error('Configuração de contato indisponível no momento.')
+        return;
+    }
+
+    window.location.assign(redirectUrl)
     contactUs.current.reset()
     }
 
