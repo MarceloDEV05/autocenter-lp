@@ -1,7 +1,7 @@
 import { FaWhatsapp } from "react-icons/fa6"
 import servicos from "../../data/servicos"
 import { motion, useReducedMotion } from "framer-motion"
-import { whatsappNumber } from "../../config/contact"
+import { whatsappUrl } from "../../config/contact"
 
 export const Services = () => {
     const reduceMotion = useReducedMotion();
@@ -43,7 +43,7 @@ export const Services = () => {
                             <p className="mt-2 min-h-12 text-sm leading-6 text-white/55">{servico.description}</p>
 
                         <aside className="mt-5 flex items-center justify-center">
-                            <a className="flex w-full items-center justify-center gap-2 rounded-lg border border-blue-600/50 bg-blue-600/10 py-2.5 text-sm font-semibold text-blue-300 transition-all duration-300 hover:bg-blue-600 hover:text-white sm:text-base" href={whatsappNumber ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`${message}${servico.serviceName}.`)}` : "#contacts"} target="_blank" rel="noreferrer">
+                            <a className="flex w-full items-center justify-center gap-2 rounded-lg border border-blue-600/50 bg-blue-600/10 py-2.5 text-sm font-semibold text-blue-300 transition-all duration-300 hover:bg-blue-600 hover:text-white sm:text-base" href={whatsappUrl ? `${whatsappUrl}${whatsappUrl.includes("?") ? "&" : "?"}text=${encodeURIComponent(`${message}${servico.serviceName}.`)}` : "#contacts"} target="_blank" rel="noreferrer">
                             Fazer orçamento <FaWhatsapp size={20}/> 
                             </a>
                         </aside>
