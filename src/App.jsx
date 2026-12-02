@@ -5,21 +5,35 @@
  import { Contacts } from "./components/Contacts"
  import { About } from "./components/About"
 import { Form } from "./components/Form"
+import { Seo } from "./components/Seo"
+import { FloatingWhatsApp } from "./components/FloatingWhatsApp"
+import { CallToAction } from "./components/CallToAction"
+import { FAQ } from "./components/FAQ"
+import { CarBrandsCarousel } from "./components/CarBrandsCarousel"
 
 
 function App() {
  
 
   return (
-    <main>
+    <>
+      <Seo />
       <Header/>
-      <Interface/>
-      <About/>
-      <Services/>
-      <Contacts/>
-      <Form/>
+      <main id="main-content">
+        <Interface/>
+        <CarBrandsCarousel />
+        <About/>
+        <Services/>
+        <CallToAction />
+        <FAQ />
+        <Contacts/>
+        <section className="px-6 pb-20" aria-labelledby="contact-form-title">
+          <Form />
+        </section>
+      </main>
       <Footer/>
-    </main>
+        <FloatingWhatsApp />
+    </>
   )
 }
 

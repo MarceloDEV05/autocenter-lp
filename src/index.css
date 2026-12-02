@@ -1,11 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 *{
   scroll-behavior: smooth;
   box-sizing: border-box;
- 
+}
+
+html,
+body,
+#root {
+  min-width: 320px;
+  overflow-x: hidden;
 }
 body{
   background-color: black;
+  font-family: 'Poppins', sans-serif;
   
+}
+
+@keyframes footer-brands-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.footer-brands-track {
+  animation: footer-brands-scroll 28s linear infinite;
 }

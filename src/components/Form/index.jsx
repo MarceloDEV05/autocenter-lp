@@ -1,27 +1,43 @@
-import { useRef, useState } from "react"
+import { useRef } from "react"
 import emailjs from '@emailjs/browser'
 import { toast } from "react-toastify"
+import { motion, useReducedMotion } from "framer-motion"
 
 export const Form = () => {
+    const reduceMotion = useReducedMotion();
   
     const contactUs = useRef()
     
     const sendEmail = async(e) => {
     e.preventDefault()
 
+    const emailJsConfig = {
+      serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID,
+      templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+      publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+    }
+
    const nome = contactUs.current.nome.value.trim()
-   const email = contactUs.current.email.value.trim()
+   const whatsapp = contactUs.current.whatsapp.value.trim()
    const message = contactUs.current.message.value.trim()
 
-    if(!nome || !email || !message){
+    if(!nome || !whatsapp || !message){
         toast.error('Preencha todos os campos!')
         return;
     }
 
+    if(Object.values(emailJsConfig).some((value) => !value)){
+        toast.error('Configuração de contato indisponível no momento.')
+        return;
+    }
+
         try{
-        await emailjs.sendForm('service_4vobgjp', 'template_1c2k3gv', contactUs.current, {
-        publicKey:'KPwJ8yPbv4oOmLkp1'
-      })
+        await emailjs.sendForm(
+          emailJsConfig.serviceId,
+          emailJsConfig.templateId,
+          contactUs.current,
+          { publicKey: emailJsConfig.publicKey }
+        )
         toast.success('Formulário enviado com sucesso')
         contactUs.current.reset()
         }
@@ -32,34 +48,51 @@ export const Form = () => {
 
  
     return(
-        <form ref={contactUs} onSubmit={sendEmail} className=" flex flex-col w-full max-w-2xl items-center justify-center m-auto rounded-md px-4">
+        <motion.form
+        ref={contactUs}
+        onSubmit={sendEmail}
+        initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+        whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        viewport={{ once: true, amount: 0.2 }}
+        className="mx-auto flex w-full max-w-2xl flex-col items-center justify-center rounded-3xl border border-white/10 bg-white/4 px-6 py-8 shadow-2xl shadow-black/20 sm:px-10"
+        >
 
-            <h1 className="text-2xl text-white font-medium mb-3 mt-3">Fale Conosco</h1>
+            <span className="text-sm font-semibold uppercase tracking-[0.25em] text-blue-400">Orçamento</span>
+            <h2 id="contact-form-title" className="mb-2 mt-3 text-3xl font-bold text-white">Fale conosco</h2>
+            <p className="mb-8 text-center text-sm text-white/50">Conte o que o seu carro precisa e retornaremos em breve.</p>
 
-         <div className=" rounded-md flex flex-col w-full justify-center items-center max-w-xl gap-3 mb-8">
+         <div className="flex w-full max-w-xl flex-col items-center justify-center gap-4">
             <input type="text"
             name="nome"
             placeholder="Digite seu nome..."
-            className="border-2 border-gray-500 bg-white p-2 rounded-md placeholder:text-gray-400 w-full"
+            className="w-full rounded-xl border border-white/10 bg-black/30 p-3 text-white outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 placeholder:text-white/35"
             />
 
-            <input type="email"
-            name="email"
-            placeholder="Digite seu email..."
-            className="border-2 border-gray-500 bg-white p-2 rounded-md placeholder:text-gray-400 w-full"
+            <input type="tel"
+            name="whatsapp"
+            placeholder="(DDD)xxxxx-xxxx"
+            autoComplete="tel"
+            inputMode="numeric"
+            pattern="[0-9]*"
+            maxLength="11"
+            onChange={(event) => {
+              event.target.value = event.target.value.replace(/\D/g, "");
+            }}
+            className="w-full rounded-xl border border-white/10 bg-black/30 p-3 text-white outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 placeholder:text-white/35"
             />
 
             <textarea name="message" id=""
-            className="border border-white text-gray-500 w-full bg-white rounded-md p-6"
+            className="min-h-36 w-full resize-none rounded-xl border border-white/10 bg-black/30 p-3 text-white outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 placeholder:text-white/35"
             placeholder="Como podemos te ajudar?"
             ></textarea>
 
-         <button type="submit" className="bg-yellow-400 w-full p-2 rounded-md font-bold curso-pointer">
-           enviar
+         <button type="submit" className="w-full rounded-xl bg-blue-600 p-3 font-bold text-white transition hover:bg-blue-500 cursor-pointer">
+           Enviar mensagem
             
          </button>
            
          </div>
-        </form>
+        </motion.form>
     )
 }
