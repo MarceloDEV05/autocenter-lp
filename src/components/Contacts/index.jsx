@@ -1,9 +1,6 @@
 import { FaWhatsapp, FaInstagram, FaEnvelope } from "react-icons/fa6"
 import { motion, useReducedMotion } from "framer-motion";
-
-const whatsappUrl = import.meta.env.VITE_WHATSAPP_URL || "#contacts";
-const instagramUrl = import.meta.env.VITE_INSTAGRAM_URL || "#contacts";
-const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || "";
+import { contactEmail, instagramUrl, whatsappUrl } from "../../config/contact";
 
 export const Contacts = () => {
     const reduceMotion = useReducedMotion();
@@ -23,13 +20,13 @@ export const Contacts = () => {
         <div className="mx-auto mt-8 grid w-full max-w-xl grid-cols-1 gap-4 sm:grid-cols-3">
 
             <aside className="group flex h-24 w-full items-center justify-center rounded-2xl border border-white/10 bg-white/4 transition-all duration-300 hover:-translate-y-1 hover:border-blue-600/50 hover:bg-blue-600/10">
-            <a className="text-blue-400" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="WhatsApp">
+            <a className="text-blue-400" href={whatsappUrl || "#contacts"} target="_blank" rel="noreferrer" aria-label="WhatsApp">
             <FaWhatsapp size={36}/>
             </a>
             </aside>
 
             <aside className="flex h-24 w-full items-center justify-center rounded-2xl border border-white/10 bg-white/4 transition-all duration-300 hover:-translate-y-1 hover:border-blue-600/50 hover:bg-blue-600/10">
-            <a className="text-blue-400" target="_blank" rel="noreferrer" href={instagramUrl} aria-label="Instagram">
+            <a className="text-blue-400" target="_blank" rel="noreferrer" href={instagramUrl || "#contacts"} aria-label="Instagram">
             <FaInstagram size={40}/>
             </a>
             </aside>

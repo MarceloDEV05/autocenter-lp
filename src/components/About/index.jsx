@@ -2,7 +2,6 @@ import { motion, useReducedMotion } from "framer-motion";
 
 const highlights = [
   { number: "2020", label: "Ano de fundação" },
-  { number: "360°", label: "Cuidado para o seu carro" },
   { number: "1", label: "Lugar para cuidar de tudo" },
 ];
 
@@ -42,7 +41,7 @@ export const About = () => {
               A Erivelton Auto Center nasceu em Jardinópolis para tornar o cuidado com o seu carro mais simples, seguro e completo. Aqui, você encontra atendimento próximo, serviço especializado e a tranquilidade de deixar seu veículo em boas mãos.
             </p>
 
-            <div className="mt-10 grid max-w-xl grid-cols-3 gap-4 border-t border-white/10 pt-7 sm:gap-8">
+            <div className="mt-10 grid max-w-xl grid-cols-2 gap-4 border-t border-white/10 pt-7 sm:gap-8">
               {highlights.map((highlight) => (
                 <div key={highlight.label}>
                   <strong className="block text-2xl font-bold text-blue-400 sm:text-3xl">{highlight.number}</strong>

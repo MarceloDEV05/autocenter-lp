@@ -1,10 +1,9 @@
 import { MessageCircle } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
+import { whatsappUrl } from "../../config/contact";
 
 export const CallToAction = () => {
   const reduceMotion = useReducedMotion();
-  const whatsappUrl = import.meta.env.VITE_WHATSAPP_URL;
-
   if (!whatsappUrl) return null;
 
   return (

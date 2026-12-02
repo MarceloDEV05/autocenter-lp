@@ -1,10 +1,10 @@
 import { FaWhatsapp } from "react-icons/fa6"
 import servicos from "../../data/servicos"
 import { motion, useReducedMotion } from "framer-motion"
+import { whatsappNumber } from "../../config/contact"
 
 export const Services = () => {
     const reduceMotion = useReducedMotion();
-    const whatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER;
     const message = 'Olá, gostaria de fazer um orçamento de ';
     return(
         <motion.section

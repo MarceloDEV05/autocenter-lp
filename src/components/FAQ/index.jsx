@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { ChevronRight, X } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
+import { whatsappUrl } from "../../config/contact";
 
 const questions = [
   {
@@ -39,8 +40,6 @@ export const FAQ = () => {
   const reduceMotion = useReducedMotion();
   const dialogRef = useRef(null);
   const [selectedQuestion, setSelectedQuestion] = useState(null);
-  const whatsappUrl = import.meta.env.VITE_WHATSAPP_URL;
-
   const openDialog = (question) => {
     setSelectedQuestion(question);
     requestAnimationFrame(() => dialogRef.current?.showModal());
