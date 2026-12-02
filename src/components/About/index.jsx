@@ -8,7 +8,7 @@ export const About = () => {
                 <p className="text-left mt-10 w-full max-w-200 px-8">Erivelton Auto Center é uma empresa que tem se destacado no ramo automotivo na cidade de jardinópolis.
                 </p>
 
-                 <ul className="list-disc w-full flex items-center justify-center flex-col lg:max-w-200 max-w-80 px-8">
+                 <ul className="list-disc w-full flex items-center justify-center flex-col max-w-200 px-8">
                     <li>
                         Aberta em 24 de Janeiro de 2020 e atuante desde então, com CNPJ ativo e claramente identificada em diversas fontes.
                     </li>
